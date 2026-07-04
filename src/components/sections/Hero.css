@@ -8,6 +8,17 @@
   justify-content: space-between;
   padding-top: 80px; /* offset Navbar height */
   overflow: hidden;
+
+  /* Initial state: pushed down and invisible */
+  transform: translateY(100px);
+  opacity: 0;
+}
+
+/* Coordinated reveal slide-up transition once loaded */
+.portfolio-app.is-loaded .hero-section {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 1.4s cubic-bezier(0.85, 0, 0.15, 1), opacity 1.4s cubic-bezier(0.85, 0, 0.15, 1);
 }
 
 .hero-container {
@@ -42,15 +53,23 @@
   margin: 0;
   white-space: nowrap;
   user-select: none;
+  
+  /* Initial hidden state, animated via loaded class */
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.portfolio-app.is-loaded .hero-title {
   animation: heroTextReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.8s; /* wait for preloader exit to start revealing */
 }
 
 .hero-title-muted {
   color: #7e7e82; /* Muted gray for the first line */
 }
 
-.hero-title:nth-child(2) {
-  animation-delay: 0.15s;
+.portfolio-app.is-loaded .hero-title:nth-child(2) {
+  animation-delay: 0.95s; /* offset 0.8s + 0.15s */
 }
 
 @keyframes heroTextReveal {
@@ -71,7 +90,12 @@
   align-items: flex-end;
   width: 100%;
   margin-top: 2rem;
-  animation: heroFadeIn 1.2s ease-out 0.5s both;
+  opacity: 0;
+}
+
+.portfolio-app.is-loaded .hero-bottom {
+  animation: heroFadeIn 1.2s ease-out both;
+  animation-delay: 1.3s;
 }
 
 @keyframes heroFadeIn {

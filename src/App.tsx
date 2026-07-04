@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Hero } from './components/sections/Hero';
 import { Projects } from './components/sections/Projects';
@@ -7,6 +7,7 @@ import { Contact } from './components/sections/Contact';
 import { TraileasePage } from './components/pages/TraileasePage';
 import { LittleLemonPage } from './components/pages/LittleLemonPage';
 import { BucketlistPage } from './components/pages/BucketlistPage';
+import { Preloader } from './components/layout/Preloader';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -16,6 +17,30 @@ gsap.registerPlugin(ScrollTrigger);
 
 const App: React.FC = () => {
   const [currentProject, setCurrentProject] = useState<string | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [showPreloader, setShowPreloader] = useState(true);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  // Manage body class for scroll lock
+  useEffect(() => {
+    if (!isLoaded) {
+      document.body.classList.add('preloader-active');
+    } else {
+      document.body.classList.remove('preloader-active');
+    }
+    return () => {
+      document.body.classList.remove('preloader-active');
+    };
+  }, [isLoaded]);
+
+  // Synchronize Lenis with loaded state
+  useEffect(() => {
+    if (isLoaded) {
+      lenisRef.current?.start();
+    } else {
+      lenisRef.current?.stop();
+    }
+  }, [isLoaded]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -50,6 +75,12 @@ const App: React.FC = () => {
       touchMultiplier: 2,
       infinite: false,
     });
+    lenisRef.current = lenis;
+
+    // Initially stop scroll if still loading
+    if (!isLoaded) {
+      lenis.stop();
+    }
 
     // Sync ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
@@ -111,6 +142,7 @@ const App: React.FC = () => {
 
     return () => {
       lenis.destroy();
+      lenisRef.current = null;
       gsap.ticker.remove(tickerCallback);
       cancelAnimationFrame(rafId);
       document.removeEventListener('click', handleAnchorClick);
@@ -139,7 +171,20 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="portfolio-app">
+    <div className={`portfolio-app ${isLoaded ? 'is-loaded' : 'is-loading'}`}>
+      {/* Preloading Animation */}
+      {showPreloader && (
+        <Preloader 
+          onComplete={() => {
+            setIsLoaded(true);
+            // Clean up preloader from DOM after transition completes (1.2s exit slide + 0.6s buffer)
+            setTimeout(() => {
+              setShowPreloader(false);
+            }, 1800);
+          }} 
+        />
+      )}
+
       {/* Navigation Header */}
       <Navbar />
 
