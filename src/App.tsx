@@ -1,0 +1,164 @@
+import React, { useState, useEffect } from 'react';
+import { Navbar } from './components/layout/Navbar';
+import { Hero } from './components/sections/Hero';
+import { Projects } from './components/sections/Projects';
+import { About } from './components/sections/About';
+import { Contact } from './components/sections/Contact';
+import { TraileasePage } from './components/pages/TraileasePage';
+import { LittleLemonPage } from './components/pages/LittleLemonPage';
+import { BucketlistPage } from './components/pages/BucketlistPage';
+import Lenis from 'lenis';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import './App.css';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const App: React.FC = () => {
+  const [currentProject, setCurrentProject] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith('#/project/')) {
+        const projectId = hash.replace('#/project/', '');
+        setCurrentProject(projectId);
+      } else {
+        setCurrentProject(null);
+      }
+    };
+
+    // Listen to hash changes
+    window.addEventListener('hashchange', handleHashChange);
+    // Call handler immediately on load to capture initial hash
+    handleHashChange();
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Initialize Lenis smooth scroll
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // easeOutExpo
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    // Sync ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tickerCallback = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerCallback);
+
+    gsap.ticker.lagSmoothing(0);
+
+    // RAF loop
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    // Intercept anchor clicks
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const link = target.closest('a');
+      if (link) {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#') && !href.startsWith('#/project/')) {
+          if (href === '#') return;
+          const targetElement = document.querySelector(href) as HTMLElement | null;
+          if (targetElement) {
+            e.preventDefault();
+            lenis.scrollTo(targetElement, { offset: 0, duration: 1.2 });
+            window.history.pushState(null, '', href);
+          }
+        }
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+
+    // Hash Scroll Handler
+    const handleHashScroll = () => {
+      const hash = window.location.hash;
+      if (hash && !hash.startsWith('#/project/')) {
+        const targetElement = document.querySelector(hash) as HTMLElement | null;
+        if (targetElement) {
+          setTimeout(() => {
+            lenis.scrollTo(targetElement, { offset: 0, duration: 1.2 });
+          }, 60);
+        }
+      } else if (hash.startsWith('#/project/')) {
+        lenis.scrollTo(0, { immediate: true });
+      }
+    };
+
+    window.addEventListener('hashchange', handleHashScroll);
+    if (window.location.hash) {
+      handleHashScroll();
+    }
+
+    return () => {
+      lenis.destroy();
+      gsap.ticker.remove(tickerCallback);
+      cancelAnimationFrame(rafId);
+      document.removeEventListener('click', handleAnchorClick);
+      window.removeEventListener('hashchange', handleHashScroll);
+    };
+  }, []);
+
+  const handleCloseProject = () => {
+    // Navigate back to the work section of the home page
+    window.location.hash = '#work';
+  };
+
+  // If viewing the Trailease project, render its dedicated page
+  if (currentProject === 'trailease') {
+    return <TraileasePage onClose={handleCloseProject} />;
+  }
+
+  // If viewing the Little Lemon project, render its dedicated page
+  if (currentProject === 'little-lemon') {
+    return <LittleLemonPage onClose={handleCloseProject} />;
+  }
+
+  // If viewing the Bucketlist project, render its dedicated page
+  if (currentProject === 'bucketlist') {
+    return <BucketlistPage onClose={handleCloseProject} />;
+  }
+
+  return (
+    <div className="portfolio-app">
+      {/* Navigation Header */}
+      <Navbar />
+
+      {/* Main Sections */}
+      <main>
+        {/* Hero Landing Section */}
+        <Hero />
+
+        {/* Dynamic Project Pages */}
+        <Projects />
+
+        {/* About Section */}
+        <About />
+
+        {/* Contact Section & Footer */}
+        <Contact />
+      </main>
+    </div>
+  );
+};
+
+export default App;
