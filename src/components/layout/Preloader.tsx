@@ -49,6 +49,19 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
 
   return (
     <div className={`preloader-wrapper ${isExiting ? 'exit-slide' : ''}`}>
+      {/* Center Animated SVG */}
+      <div className="preloader-center-svg">
+        <svg className="preloader-svg" viewBox="0 0 100 100">
+          <g className="svg-group">
+            <ellipse cx="50" cy="50" rx="40" ry="12" className="svg-ellipse ellipse-1" />
+            <ellipse cx="50" cy="50" rx="40" ry="12" className="svg-ellipse ellipse-2" />
+            <ellipse cx="50" cy="50" rx="40" ry="12" className="svg-ellipse ellipse-3" />
+            <ellipse cx="50" cy="50" rx="40" ry="12" className="svg-ellipse ellipse-4" />
+          </g>
+          <circle cx="50" cy="50" r="3" className="svg-center-dot" />
+        </svg>
+      </div>
+
       <div className="preloader-content">
         <span className="preloader-tag">Portfolio Experience</span>
         

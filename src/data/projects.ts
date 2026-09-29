@@ -1,6 +1,6 @@
-import traileaseImg from '../assets/project_trailease.jpg';
-import littleLemonImg from '../assets/project_little_lemon.png';
-import bucketlistImg from '../assets/project_bucketlist.png';
+import traileaseImg from '../assets/trailease_hero_desk.png';
+import micronetMailImg from '../assets/project_micronet_mail.png';
+import spacetechImg from '../assets/project_spacetech.png';
 
 export interface Project {
   id: string;
@@ -21,19 +21,19 @@ export const projects: Project[] = [
     linkLabel: 'VIEW PROJECT'
   },
   {
-    id: 'little-lemon',
-    title: 'LITTLE LEMON',
-    tags: ['MOBILE APP', 'UI DESIGN', 'PROTOTYPING'],
-    image: littleLemonImg,
-    link: '#/project/little-lemon',
+    id: 'micronet-mail',
+    title: 'MICRONET MAIL',
+    tags: ['MOBILE APP', 'UI/UX DESIGN', 'COMMUNICATION'],
+    image: micronetMailImg,
+    link: '#/project/micronet-mail',
     linkLabel: 'VIEW PROJECT'
   },
   {
-    id: 'bucketlist',
-    title: 'BUCKETLIST',
-    tags: ['WEB APP', 'UX DESIGN', 'SYSTEM ARCHITECTURE'],
-    image: bucketlistImg,
-    link: '#/project/bucketlist',
+    id: 'spacetech-analytics',
+    title: 'SPACETECH ANALYTICS',
+    tags: ['CORPORATE WEBSITE', 'BRANDING', 'RESPONSIVE DESIGN'],
+    image: spacetechImg,
+    link: '#/project/spacetech-analytics',
     linkLabel: 'EXPLORE CASE STUDY'
   }
 ];

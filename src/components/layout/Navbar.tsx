@@ -24,7 +24,13 @@ export const Navbar: React.FC = () => {
         {/* Right Links - Desktop */}
         <nav className="nav-links">
           {navItems.map((item) => (
-            <a key={item.label} href={item.href} className="nav-item">
+            <a 
+              key={item.label} 
+              href={item.href} 
+              className={`nav-item ${item.isExternal ? 'nav-item-resume' : ''}`}
+              target={item.isExternal ? '_blank' : undefined}
+              rel={item.isExternal ? 'noopener noreferrer' : undefined}
+            >
               {item.label}
             </a>
           ))}
@@ -47,7 +53,14 @@ export const Navbar: React.FC = () => {
         <nav className="mobile-nav-links">
           <a href="#home" className="mobile-nav-item" onClick={handleLinkClick}>Home</a>
           {navItems.map((item) => (
-            <a key={item.label} href={item.href} className="mobile-nav-item" onClick={handleLinkClick}>
+            <a 
+              key={item.label} 
+              href={item.href} 
+              className={`mobile-nav-item ${item.isExternal ? 'mobile-nav-resume' : ''}`} 
+              onClick={handleLinkClick}
+              target={item.isExternal ? '_blank' : undefined}
+              rel={item.isExternal ? 'noopener noreferrer' : undefined}
+            >
               {item.label}
             </a>
           ))}

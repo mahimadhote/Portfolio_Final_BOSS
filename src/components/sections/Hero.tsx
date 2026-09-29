@@ -6,30 +6,38 @@ export const Hero: React.FC = () => {
   return (
     <section id="home" className="hero-section">
       <div className="hero-container">
-        {/* Main Heading */}
-        <div className="hero-title-container">
-          <h1 className="hero-title hero-title-muted">
-            Hi, I'm Mahima
-          </h1>
+        {/* Top/Main Title Block */}
+        <div className="hero-header-block">
+          <div className="hero-intro">
+            Hi, I’m Mahima
+          </div>
           <h1 className="hero-title">
-            UI/UX Designer
+            UI/UX DESIGNER
           </h1>
         </div>
 
-        {/* Bottom Section */}
-        <div className="hero-bottom">
-          <p className="hero-statement hero-statement-right">
-            I believe design is not just about visuals, but
-            <br />
-            about solving real-world user challenges
-            <br />
+        {/* Right-aligned Statement */}
+        <div className="hero-statement-container">
+          <p className="hero-statement">
+            I believe design is not just about visuals, but<br />
+            about solving real-world user challenges<br />
             where Every pixel have a purpose.
           </p>
         </div>
 
-        {/* Social links specific to the Hero Section */}
-        <SocialLinks />
+        {/* Bottom Section: Skills Pills & Social Links */}
+        <div className="hero-bottom-bar">
+          <div className="hero-pills">
+            <span className="hero-pill">Web Designer</span>
+            <span className="hero-pill">Branding</span>
+            <span className="hero-pill">Graphic Designer</span>
+            <span className="hero-pill">Figma</span>
+          </div>
+
+          <SocialLinks />
+        </div>
       </div>
     </section>
   );
 };
+

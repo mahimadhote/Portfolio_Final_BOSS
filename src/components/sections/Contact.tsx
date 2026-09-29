@@ -22,14 +22,14 @@ export const Contact: React.FC = () => {
         <div className="footer-content">
           {/* Social Links on Left */}
           <div className="footer-links">
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-link-item">
+            <a href="https://www.linkedin.com/in/mahima-dhote-217532245" target="_blank" rel="noopener noreferrer" className="footer-link-item">
               LINKEDIN
             </a>
-            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" className="footer-link-item">
+            <a href="https://www.behance.net/mahidhote" target="_blank" rel="noopener noreferrer" className="footer-link-item">
               BEHANCE
             </a>
-            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" className="footer-link-item">
-              DRIBBBLE
+            <a href="/Mahima_Dhote_Resume.pdf" target="_blank" rel="noopener noreferrer" className="footer-link-item">
+              RESUME
             </a>
           </div>
 

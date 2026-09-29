@@ -5,8 +5,7 @@ export interface SocialItem {
 }
 
 export const socials: SocialItem[] = [
-  { name: 'Behance', label: 'Bē', url: 'https://www.behance.net' },
-  { name: 'Dribbble', label: 'Dr', url: 'https://dribbble.com' },
-  { name: 'Instagram', label: 'Ig', url: 'https://instagram.com' },
-  { name: 'LinkedIn', label: 'In', url: 'https://linkedin.com' },
+  { name: 'Behance', label: 'Be', url: 'https://www.behance.net/mahidhote' },
+  { name: 'LinkedIn', label: 'in', url: 'https://www.linkedin.com/in/mahima-dhote-217532245' },
 ];
+

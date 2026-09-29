@@ -18,8 +18,9 @@ export const Projects: React.FC = () => {
             const isFullWidth = index % 3 === 2; // Every 3rd project is full-width
             
             return (
-              <div 
+              <a 
                 key={project.id} 
+                href={project.link}
                 className={`project-card ${isFullWidth ? 'project-card-full' : ''}`}
               >
                 {/* Image Frame with hover colors animation */}
@@ -47,23 +48,18 @@ export const Projects: React.FC = () => {
                     </div>
 
                     {/* View Link */}
-                    <a href={project.link} className="project-card-link">
+                    <div className="project-card-link">
                       <span>{project.linkLabel}</span>
                       <span className="arrow">➔</span>
-                    </a>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </a>
             );
           })}
         </div>
 
-        {/* View All Button */}
-        <div className="work-actions">
-          <a href="#work" className="btn-view-all">
-            VIEW ALL PROJECTS
-          </a>
-        </div>
+
       </div>
     </section>
   );

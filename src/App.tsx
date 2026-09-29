@@ -3,9 +3,10 @@ import { Navbar } from './components/layout/Navbar';
 import { Hero } from './components/sections/Hero';
 import { Projects } from './components/sections/Projects';
 import { About } from './components/sections/About';
+import { Skills } from './components/sections/Skills';
 import { Contact } from './components/sections/Contact';
 import { TraileasePage } from './components/pages/TraileasePage';
-import { LittleLemonPage } from './components/pages/LittleLemonPage';
+import { MicronetMailPage } from './components/pages/MicronetMailPage';
 import { BucketlistPage } from './components/pages/BucketlistPage';
 import { Preloader } from './components/layout/Preloader';
 import Lenis from 'lenis';
@@ -160,13 +161,13 @@ const App: React.FC = () => {
     return <TraileasePage onClose={handleCloseProject} />;
   }
 
-  // If viewing the Little Lemon project, render its dedicated page
-  if (currentProject === 'little-lemon') {
-    return <LittleLemonPage onClose={handleCloseProject} />;
+  // If viewing the Micronet Mail project, render its dedicated page
+  if (currentProject === 'micronet-mail' || currentProject === 'little-lemon') {
+    return <MicronetMailPage onClose={handleCloseProject} />;
   }
 
-  // If viewing the Bucketlist project, render its dedicated page
-  if (currentProject === 'bucketlist') {
+  // If viewing the SpaceTech Analytics / Bucketlist project, render its dedicated page
+  if (currentProject === 'bucketlist' || currentProject === 'spacetech' || currentProject === 'spacetech-analytics') {
     return <BucketlistPage onClose={handleCloseProject} />;
   }
 
@@ -195,6 +196,9 @@ const App: React.FC = () => {
 
         {/* Dynamic Project Pages */}
         <Projects />
+
+        {/* Skills Section */}
+        <Skills />
 
         {/* About Section */}
         <About />

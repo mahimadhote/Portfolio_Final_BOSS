@@ -112,3 +112,94 @@
     margin-right: -0.3em;
   }
 }
+
+/* Center SVG Animation Styling */
+.preloader-center-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.preloader-svg {
+  width: 140px;
+  height: 140px;
+  overflow: visible;
+}
+
+.svg-group {
+  transform-origin: 50px 50px;
+  animation: rotateGroup 25s linear infinite;
+}
+
+.svg-ellipse {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.2;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  transform-origin: 50px 50px;
+  animation: drawEllipse 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ellipse-1 { transform: rotate(0deg); animation-delay: 0s; }
+.ellipse-2 { transform: rotate(45deg); animation-delay: 0.4s; }
+.ellipse-3 { transform: rotate(90deg); animation-delay: 0.8s; }
+.ellipse-4 { transform: rotate(135deg); animation-delay: 1.2s; }
+
+.svg-center-dot {
+  fill: var(--text-primary);
+  opacity: 0.85;
+  transform-origin: 50px 50px;
+  animation: pulseDot 2.2s infinite ease-in-out;
+}
+
+@keyframes rotateGroup {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drawEllipse {
+  0% {
+    stroke-dashoffset: 300;
+    opacity: 0.15;
+  }
+  40% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -300;
+    opacity: 0.15;
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(0.75);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .preloader-svg {
+    width: 100px;
+    height: 100px;
+  }
+}
+

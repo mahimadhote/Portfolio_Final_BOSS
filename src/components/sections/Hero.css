@@ -8,6 +8,7 @@
   justify-content: space-between;
   padding-top: 80px; /* offset Navbar height */
   overflow: hidden;
+  box-sizing: border-box;
 
   /* Initial state: pushed down and invisible */
   transform: translateY(100px);
@@ -22,60 +23,74 @@
 }
 
 .hero-container {
-  max-width: 1600px;
+  max-width: 1560px;
   width: 100%;
   margin: 0 auto;
-  padding: 3rem 2.5rem 4rem 2.5rem;
+  padding: 3rem 3.5rem 3.5rem 3.5rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
   justify-content: space-between;
   position: relative;
+  min-height: calc(100vh - 80px);
+  box-sizing: border-box;
 }
 
-/* Heading Container */
-.hero-title-container {
-  margin-top: auto;
-  margin-bottom: auto;
+/* Heading Block */
+.hero-header-block {
+  margin-top: 4vh;
+  margin-bottom: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem; /* tight vertical alignment like mockup */
+  gap: 0.35rem;
 }
 
-.hero-title {
+.hero-intro {
   font-family: var(--font-body);
-  font-size: 6.8vw;
-  font-weight: 750;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-transform: none;
-  color: var(--text-primary);
+  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  font-weight: 400;
+  color: #8c8c92;
   margin: 0;
-  white-space: nowrap;
+  margin-bottom: 0.15rem;
+  letter-spacing: -0.01em;
   user-select: none;
   
-  /* Initial hidden state, animated via loaded class */
+  /* Initial hidden state */
   opacity: 0;
   transform: translateY(20px);
 }
 
+.portfolio-app.is-loaded .hero-intro {
+  animation: heroTextReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.8s;
+}
+
+.hero-title {
+  font-family: 'Anton', 'Bebas Neue', var(--font-heading), sans-serif;
+  font-size: clamp(3.8rem, 13.2vw, 13.5rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  user-select: none;
+  
+  /* Initial hidden state */
+  opacity: 0;
+  transform: translateY(30px);
+}
+
 .portfolio-app.is-loaded .hero-title {
   animation: heroTextReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: 0.8s; /* wait for preloader exit to start revealing */
-}
-
-.hero-title-muted {
-  color: #7e7e82; /* Muted gray for the first line */
-}
-
-.portfolio-app.is-loaded .hero-title:nth-child(2) {
-  animation-delay: 0.95s; /* offset 0.8s + 0.15s */
+  animation-delay: 0.95s;
 }
 
 @keyframes heroTextReveal {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   100% {
     opacity: 1;
@@ -83,19 +98,33 @@
   }
 }
 
-/* Bottom layout styling */
-.hero-bottom {
+/* Statement Section */
+.hero-statement-container {
   display: flex;
-  justify-content: flex-end; /* Align container to the right */
-  align-items: flex-end;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  margin-bottom: auto; /* pushes bottom bar down */
   width: 100%;
-  margin-top: 2rem;
+}
+
+.hero-statement {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.48;
+  color: #a8a8af;
+  text-align: right;
+  max-width: 560px;
+  letter-spacing: -0.01em;
+  margin: 0;
+  
+  /* Initial hidden state */
   opacity: 0;
 }
 
-.portfolio-app.is-loaded .hero-bottom {
+.portfolio-app.is-loaded .hero-statement {
   animation: heroFadeIn 1.2s ease-out both;
-  animation-delay: 1.3s;
+  animation-delay: 1.15s;
 }
 
 @keyframes heroFadeIn {
@@ -107,60 +136,110 @@
   }
 }
 
-.hero-statement {
-  font-family: var(--font-body);
-  font-size: 1.45rem; /* Set visual size matching the mockup */
-  font-weight: 300;
-  line-height: 1.45;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
+/* Bottom Bar (Pills & Socials) */
+.hero-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 2rem;
+  opacity: 0;
 }
 
-.hero-statement-right {
-  text-align: right; /* Right align the text */
-  max-width: 40%; /* Keep it in a neat 3-line block */
-  margin-left: auto;
+.portfolio-app.is-loaded .hero-bottom-bar {
+  animation: heroFadeIn 1.2s ease-out both;
+  animation-delay: 1.3s;
+}
+
+.hero-pills {
+  display: flex;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-pill {
+  background-color: #dcdcde; /* Light silver/gray capsule */
+  color: #121212; /* Rich dark text */
+  padding: 0.75rem 2.2rem;
+  border-radius: 9999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+  user-select: none;
+}
+
+.hero-pill:hover {
+  transform: translateY(-3px);
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* Responsive Styles */
 @media (max-width: 1200px) {
   .hero-container {
-    padding: 2.5rem 2rem 3rem 2rem;
+    padding: 2.5rem 2.5rem 3rem 2.5rem;
   }
-  .hero-title {
-    font-size: 7.5vw;
+  .hero-pill {
+    padding: 0.65rem 1.75rem;
+    font-size: 0.98rem;
   }
-  .hero-statement-right {
-    font-size: 1.35rem;
-    max-width: 50%;
+  .hero-statement {
+    max-width: 480px;
   }
 }
 
 @media (max-width: 900px) {
-  .hero-title {
-    font-size: 8.5vw;
+  .hero-header-block {
+    margin-top: 2vh;
   }
-  .hero-statement-right {
-    font-size: 1.2rem;
-    max-width: 70%;
+  .hero-statement {
+    max-width: 420px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .hero-container {
     padding: 2rem 1.5rem 2rem 1.5rem;
   }
-  .hero-title {
-    font-size: 9.5vw;
+  .hero-statement-container {
+    justify-content: flex-start;
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
   }
-  .hero-bottom {
-    justify-content: flex-start; /* Stack naturally on mobile */
-  }
-  .hero-statement-right {
-    font-size: 1.05rem;
-    line-height: 1.45;
-    max-width: 100%;
+  .hero-statement {
     text-align: left;
-    margin-left: 0;
+    max-width: 100%;
+  }
+  .hero-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .hero-pills {
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .hero-pill {
+    font-size: 0.95rem;
+    padding: 0.55rem 1.4rem;
   }
 }
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 14.5vw;
+    white-space: normal;
+    line-height: 0.95;
+  }
+  .hero-intro {
+    font-size: 1.35rem;
+  }
+  .hero-statement {
+    font-size: 1rem;
+  }
+}
+

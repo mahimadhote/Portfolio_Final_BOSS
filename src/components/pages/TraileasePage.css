@@ -1,320 +1,718 @@
-/* Trailease Project Detail Page styling */
+/* Trailease Project Detail Page styling - High Fidelity to Design */
 
-.trailease-page-container {
-  background-color: #0c0c0c;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+.trailease-page-wrapper {
+  background-color: #0c0d0d;
   min-height: 100vh;
   width: 100%;
   color: #ffffff;
-  padding: 2.5rem 3rem 5rem 3rem;
-  box-sizing: border-box;
-  font-family: var(--font-body);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   position: relative;
   overflow-x: hidden;
+  box-sizing: border-box;
 }
 
-/* Floating/Top Back Button */
-.back-button {
-  background: none;
-  border: none;
-  color: #7e7e82;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  padding: 0.5rem 0;
-  margin-bottom: 2rem;
-  transition: color 0.3s ease, transform 0.3s ease;
-  width: fit-content;
+/* ================= TOP NAVIGATION HEADER ================= */
+.trailease-nav-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(12, 13, 13, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.back-button:hover {
-  color: #ffffff;
-  transform: translateX(-4px);
-}
-
-.back-arrow {
-  font-size: 1.2rem;
-}
-
-.back-text {
-  letter-spacing: 0.05em;
-}
-
-/* Hero Section */
-.trailease-hero-section {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  max-width: 1500px;
+.trailease-nav-inner {
+  max-width: 1560px;
   margin: 0 auto;
-}
-
-/* Hero Header: Title + Meta info */
-.trailease-hero-header {
+  padding: 1.5rem 2.5rem;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  padding-bottom: 1.5rem;
+  align-items: center;
+  box-sizing: border-box;
 }
 
-.trailease-title {
-  font-family: var(--font-heading);
-  font-size: clamp(3rem, 9.5vw, 8.5rem);
-  font-weight: 900;
-  line-height: 0.85;
-  margin: 0;
-  letter-spacing: -0.04em;
+.nav-group-left,
+.nav-group-right {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.trailease-nav-btn {
+  background: none;
+  border: none;
   color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  position: relative;
+  transition: opacity 0.25s ease, transform 0.2s ease;
 }
 
-.trailease-meta {
+.trailease-nav-btn:hover {
+  opacity: 0.7;
+}
+
+.trailease-nav-brand {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.trailease-nav-brand:hover {
+  opacity: 0.8;
+}
+
+/* ================= MAIN CONTENT CONTAINER ================= */
+.trailease-main-content {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-  gap: 0.25rem;
-  margin-bottom: 0.5rem;
 }
 
-.meta-label {
-  font-size: 0.8rem;
-  color: #7e7e82;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 500;
-}
-
-.meta-value {
-  font-size: 1.1rem;
-  color: #ffffff;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-/* Mockup Card Container */
-.trailease-mockup-card {
-  background: #f4f4f4; /* Match the laptop mockup photo background */
-  border-radius: 32px;
-  overflow: hidden;
-  padding: 5rem 3rem;
+/* Shared Document Section */
+.trailease-doc-section {
+  max-width: 1560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 5.5rem 2.5rem;
+  box-sizing: border-box;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  width: 100%;
+  flex-direction: column;
 }
 
-.trailease-mockup-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.6);
-}
-
-.mockup-image-wrapper {
-  width: 100%;
-  max-width: 960px;
+/* Section Index Badge: e.g. 01 About */
+.section-index-badge {
   display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.mockup-image {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.12));
-}
-
-/* Section Header Dot Title */
-.section-dot-title {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.15em;
-  display: inline-block;
+  align-items: baseline;
+  gap: 0.85rem;
   margin-bottom: 1.5rem;
 }
 
-/* Overview Section */
-.trailease-overview-section {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 4rem;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 6rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.index-number {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-.overview-left {
-  display: flex;
-  flex-direction: column;
-}
-
-.overview-text {
-  font-size: 1.6rem;
+.index-label {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
   font-weight: 400;
-  line-height: 1.5;
-  color: #f5f5f7;
-  letter-spacing: -0.01em;
+  color: #e0e0e0;
+  letter-spacing: 0.01em;
 }
 
-.overview-right {
+/* ================= SECTION 01: ABOUT ================= */
+.section-01-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2.75rem;
+}
+
+.section-01-heading-area {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
 }
 
-.meta-info-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.meta-info-label {
-  font-size: 0.75rem;
-  color: #7e7e82;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+.trailease-hero-title {
+  font-size: clamp(3.5rem, 8vw, 6.75rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0.85rem 0 0.5rem 0;
+  line-height: 0.95;
   text-transform: uppercase;
 }
 
-.meta-info-value {
-  font-size: 1.15rem;
+.trailease-hero-subtitle {
+  font-size: clamp(1.6rem, 3.2vw, 2.75rem);
+  font-weight: 500;
   color: #ffffff;
-  font-weight: 600;
-}
-
-/* Problem & Solution Section */
-.trailease-problem-solution-section {
-  display: flex;
-  flex-direction: column;
-  gap: 4rem;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 6rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.prob-sol-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
-}
-
-.prob-sol-col-left {
-  display: flex;
-  flex-direction: column;
-}
-
-.prob-sol-text {
-  font-size: 1.6rem;
-  font-weight: 450;
-  line-height: 1.5;
-  color: #c7c7cc;
+  margin: 0;
   letter-spacing: -0.01em;
 }
 
-/* UI Design Section */
-.trailease-ui-design-section {
+.section-01-brand-logo-wrap {
   display: flex;
-  flex-direction: column;
-  gap: 3rem;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 6rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: flex-start;
+  padding-top: 1.25rem;
 }
 
-.ui-design-grid-top {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-}
-
-.ui-design-grid-bottom {
-  width: 100%;
-}
-
-/* Base UI Mockup Card */
-.ui-mockup-card {
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  flex-direction: column;
-}
-
-.ui-mockup-card:hover {
-  transform: translateY(-4px);
-}
-
-/* Shared Mockup Navbar */
-.image-mockup {
-  background: #fcfbf8;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  aspect-ratio: 4 / 3;
-}
-
-.image-mockup-full {
-  background: #fcfbf8;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.image-mockup-full:hover {
-  transform: translateY(-4px);
-}
-
-.mockup-img-full {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.trailease-brand-logo {
+  height: clamp(80px, 9vw, 115px);
+  width: auto;
+  object-fit: contain;
   display: block;
 }
 
-/* More Projects Section */
+/* Hero Showcase */
+.hero-showcase-container {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.hero-showcase-frame {
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000000;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.hero-showcase-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Hero Bottom Info */
+.hero-bottom-info {
+  margin-top: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.hero-intro-text {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #ececed;
+  max-width: 950px;
+}
+
+.hero-specs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.spec-row {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  color: #ffffff;
+  display: flex;
+  gap: 0.45rem;
+  line-height: 1.5;
+}
+
+.spec-label {
+  color: #e2e2e4;
+  font-weight: 500;
+}
+
+.spec-value {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ================= SECTION 02: PROBLEM -> SOLUTION ================= */
+.trailease-page-wrapper .section-02-headline {
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin: 2.5rem auto 4.5rem auto;
+  max-width: 1100px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.trailease-page-wrapper .problem-solution-cards-grid,
+.trailease-ps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  width: 100%;
+}
+
+.trailease-page-wrapper .ps-card {
+  border-radius: 36px;
+  padding: 5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 380px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+}
+
+.trailease-page-wrapper .ps-card:hover {
+  transform: translateY(-4px);
+}
+
+.trailease-page-wrapper .problem-card,
+.trailease-problem-card {
+  background-color: #eaede8 !important;
+}
+
+.trailease-page-wrapper .problem-card .ps-card-title,
+.trailease-problem-card .ps-card-title {
+  color: #546448 !important;
+  font-size: clamp(2.25rem, 3.2vw, 2.85rem);
+  font-weight: 600;
+  margin-bottom: 2rem;
+  letter-spacing: -0.01em;
+}
+
+.trailease-page-wrapper .problem-card .ps-card-text,
+.trailease-problem-card .ps-card-text {
+  color: #546448 !important;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.6;
+  max-width: 440px;
+  font-weight: 450;
+}
+
+.trailease-page-wrapper .solution-card,
+.trailease-solution-card {
+  background-color: #546448 !important;
+}
+
+.trailease-page-wrapper .solution-card .ps-card-title,
+.trailease-solution-card .ps-card-title {
+  color: #eaede8 !important;
+  font-size: clamp(2.25rem, 3.2vw, 2.85rem);
+  font-weight: 600;
+  margin-bottom: 2rem;
+  letter-spacing: -0.01em;
+}
+
+.trailease-page-wrapper .solution-card .ps-card-text,
+.trailease-solution-card .ps-card-text {
+  color: #eaede8 !important;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.6;
+  max-width: 440px;
+  font-weight: 450;
+}
+
+/* ================= SECTION 03: UX PROCESS ================= */
+.ux-process-breadcrumbs {
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 450;
+  color: #ffffff;
+  margin: 2rem 0 3.5rem 0;
+  letter-spacing: 0.02em;
+}
+
+.arrow-sep {
+  color: #c5c5c5;
+  margin: 0 0.5rem;
+}
+
+.wireframes-stage-canvas,
+.trailease-userflow-canvas {
+  background: #fbfbfa;
+  border-radius: 16px;
+  padding: clamp(1.25rem, 2.5vw, 2.75rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  position: relative;
+  cursor: zoom-in;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.trailease-userflow-canvas:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.wireframes-full-image,
+.trailease-userflow-image {
+  width: 100%;
+  max-width: 1350px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  filter: contrast(102%) brightness(100%);
+}
+
+.diagram-zoom-indicator {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background: rgba(12, 13, 13, 0.85);
+  color: #ffffff;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+.trailease-userflow-canvas:hover .diagram-zoom-indicator {
+  opacity: 1;
+}
+
+/* Lightbox High-Resolution Modal */
+.diagram-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2vw, 2.5rem);
+  cursor: zoom-out;
+  animation: diagramFadeIn 0.25s ease forwards;
+}
+
+.diagram-lightbox-content {
+  position: relative;
+  max-width: 95vw;
+  max-height: 92vh;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+
+.diagram-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  border: none;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.diagram-lightbox-close:hover {
+  background: #000000;
+  transform: scale(1.08);
+}
+
+.diagram-lightbox-scroll {
+  overflow: auto;
+  max-height: 92vh;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagram-lightbox-img {
+  width: 100%;
+  min-width: 900px;
+  max-width: 1800px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+@keyframes diagramFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ================= SECTION 04: DESIGN SYSTEM ================= */
+.trailease-page-wrapper .design-system-typography-box,
+.trailease-typography-box {
+  background-color: transparent !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  margin-top: 2rem;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.trailease-page-wrapper .ds-type-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.trailease-page-wrapper .ds-giant-font-name {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(5.5rem, 12vw, 10.5rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.trailease-page-wrapper .ds-font-scale-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+  text-align: left;
+}
+
+.trailease-page-wrapper .scale-item {
+  font-size: clamp(1.15rem, 1.5vw, 1.38rem);
+  font-weight: 450;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.trailease-page-wrapper .ds-charset-display {
+  margin-top: 2.25rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.trailease-page-wrapper .ds-charset-display p {
+  margin: 0;
+}
+
+/* 4 Swatches Color Palette */
+.trailease-page-wrapper .color-swatches-grid,
+.trailease-color-swatches-grid {
+  margin-top: 4.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 2rem;
+  width: 100%;
+}
+
+.trailease-page-wrapper .color-swatch-card,
+.trailease-swatch {
+  height: 250px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+  border: none !important;
+}
+
+.trailease-page-wrapper .color-swatch-card:hover,
+.trailease-swatch:hover {
+  transform: translateY(-4px);
+}
+
+.trailease-page-wrapper .swatch-fbfbfa,
+.trailease-swatch-fbfbfa {
+  background-color: #fbfbfa !important;
+}
+
+.trailease-page-wrapper .swatch-fbfbfa .swatch-code,
+.trailease-swatch-fbfbfa .swatch-code {
+  color: #3b4a34 !important;
+}
+
+.trailease-page-wrapper .swatch-3b4a34,
+.trailease-swatch-3b4a34 {
+  background-color: #3b4a34 !important;
+}
+
+.trailease-page-wrapper .swatch-3b4a34 .swatch-code,
+.trailease-swatch-3b4a34 .swatch-code {
+  color: #fbfbfa !important;
+}
+
+.trailease-page-wrapper .swatch-f4f3ee,
+.trailease-swatch-f4f3ee {
+  background-color: #f4f3ee !important;
+  border: none !important;
+}
+
+.trailease-page-wrapper .swatch-f4f3ee .swatch-code,
+.trailease-swatch-f4f3ee .swatch-code {
+  color: #3b4a34 !important;
+}
+
+.trailease-page-wrapper .swatch-f3f6f0,
+.trailease-swatch-f3f6f0 {
+  background-color: #f3f6f0 !important;
+  border: none !important;
+}
+
+.trailease-page-wrapper .swatch-f3f6f0 .swatch-code,
+.trailease-swatch-f3f6f0 .swatch-code {
+  color: #3b4a34 !important;
+}
+
+.trailease-page-wrapper .swatch-code,
+.trailease-swatch .swatch-code {
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+}
+
+/* ================= SECTION 05: LAPTOP SHOWCASE ================= */
+.section-05 {
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+}
+
+.macbook-showcase-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.macbook-showcase-img {
+  width: 100%;
+  max-width: 1420px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ================= SECTION 06: SEARCH & CART SHOWCASE ================= */
+.section-06 {
+  padding-top: 2.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.search-cart-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  width: 100%;
+  align-items: start;
+}
+
+.search-cart-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-cart-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+}
+
+.search-cart-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ================= SECTION 07: FULL HOMEPAGE SHOWCASE ================= */
+.section-07 {
+  padding-top: 2.5rem;
+  padding-bottom: 7rem;
+}
+
+.full-homepage-showcase-container {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55);
+  background: #ffffff;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.full-homepage-showcase-container:hover {
+  transform: translateY(-4px);
+}
+
+.full-homepage-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ================= MORE PROJECTS SECTION ================= */
 .trailease-more-projects-section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 1500px;
+  max-width: 1560px;
   margin: 0 auto;
-  padding: 8rem 0 6rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 7rem 2.5rem 5rem 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .more-projects-subtitle {
-  font-size: 0.75rem;
-  color: #7e7e82;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  color: #8c8c92;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
 }
 
 .more-projects-title {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-family: var(--font-heading, 'Inter', sans-serif);
+  font-size: clamp(2.2rem, 5vw, 4rem);
   font-weight: 900;
   color: #ffffff;
   letter-spacing: -0.02em;
-  margin-bottom: 4rem;
+  margin-bottom: 3.5rem;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .more-projects-grid {
@@ -334,7 +732,7 @@
 .more-project-image-wrapper {
   border-radius: 20px;
   overflow: hidden;
-  background: #1a1a1a;
+  background: #181818;
   aspect-ratio: 1.5;
   display: flex;
   justify-content: center;
@@ -345,13 +743,13 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%); /* Default Grayscale */
-  transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: grayscale(100%);
+  transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .more-project-card:hover .more-project-image-wrapper img {
-  filter: grayscale(0%); /* Full Color on Hover */
-  transform: scale(1.03); /* Subtle Zoom */
+  filter: grayscale(0%);
+  transform: scale(1.03);
 }
 
 .more-project-card-title {
@@ -363,137 +761,104 @@
 }
 
 .more-project-card-tags {
-  font-size: 0.85rem;
-  color: #7e7e82;
+  font-size: 0.9rem;
+  color: #8c8c92;
   margin: 0;
 }
 
-/* Custom Footer Block */
-.trailease-footer {
+/* ================= FOOTER ================= */
+.trailease-page-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1500px;
+  max-width: 1560px;
   margin: 0 auto;
-  padding: 4rem 0 2rem 0;
-  font-family: var(--font-body);
+  padding: 3rem 2.5rem 4rem 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
 }
 
 .footer-logo {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
   color: #ffffff;
-}
-
-.footer-copyright {
-  font-size: 0.85rem;
-  color: #7e7e82;
 }
 
 .footer-socials {
   display: flex;
-  gap: 2rem;
+  gap: 2.5rem;
 }
 
 .footer-socials a {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.1em;
   color: #ffffff;
-  letter-spacing: 0.05em;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .footer-socials a:hover {
-  color: #7e7e82;
+  opacity: 0.6;
 }
 
-/* Page Spacing overrides for standard detail sections */
-.trailease-page-container section {
-  min-height: auto;
-  justify-content: flex-start;
-  overflow: visible;
-}
-
-/* Adjustments to base template styling */
-@media (max-width: 1200px) {
-  .trailease-overview-section,
-  .trailease-problem-solution-section,
-  .trailease-ui-design-section,
-  .trailease-more-projects-section,
-  .trailease-footer {
-    padding-left: 0;
-    padding-right: 0;
-  }
-}
-
+/* ================= RESPONSIVE DESIGN ================= */
 @media (max-width: 1024px) {
-  .trailease-overview-section {
+  .trailease-nav-inner {
+    padding: 1.25rem 1.5rem;
+  }
+  .nav-group-left,
+  .nav-group-right {
+    gap: 1.5rem;
+  }
+  .trailease-doc-section {
+    padding: 4rem 1.5rem;
+  }
+  .problem-solution-cards-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
-    padding: 4rem 0;
+    gap: 2rem;
   }
-  .overview-text {
-    font-size: 1.4rem;
-  }
-  .trailease-problem-solution-section {
-    padding: 4rem 0;
-    gap: 3rem;
-  }
-  .prob-sol-text {
-    font-size: 1.4rem;
-  }
-  .ui-design-grid-top {
+  .search-cart-showcase-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
-  .collections-cards-grid {
-    grid-template-columns: 1fr 1fr;
+  .color-swatches-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
-  .collections-cards-grid > :last-child {
-    grid-column: span 2;
+  .more-projects-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 }
 
 @media (max-width: 768px) {
-  .prob-sol-row {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+  .trailease-nav-inner {
+    flex-direction: column;
+    gap: 1rem;
   }
-  .product-mockup-content {
-    grid-template-columns: 1fr;
-    padding: 2rem 1.5rem;
-  }
-  .profile-mockup-container {
-    grid-template-columns: 1fr;
-  }
-  .profile-sidebar {
-    border-right: none;
-    border-bottom: 1px solid #f0f0f2;
-    padding: 1.5rem;
-  }
-  .profile-main-content {
-    padding: 1.5rem;
-  }
-  .collections-content {
-    padding: 3rem 1.5rem;
-  }
-  .collections-cards-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  .collections-cards-grid > :last-child {
-    grid-column: span 1;
-  }
-  .more-projects-grid {
-    grid-template-columns: 1fr;
+  .section-01-top-row {
+    flex-direction: column;
     gap: 2rem;
   }
-  .trailease-footer {
+  .section-01-brand-logo-wrap {
+    padding-top: 0;
+  }
+  .ds-type-header-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .wireframes-stage-canvas {
+    padding: 1.5rem 1rem;
+  }
+  .color-swatches-grid {
+    grid-template-columns: 1fr;
+  }
+  .trailease-page-footer {
     flex-direction: column;
     gap: 1.5rem;
     text-align: center;
-    padding: 3rem 0;
   }
 }
-

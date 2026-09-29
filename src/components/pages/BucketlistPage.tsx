@@ -1,11 +1,15 @@
 import React, { useEffect } from 'react';
 import './BucketlistPage.css';
-import traileaseImg from '../../assets/project_trailease.jpg';
-import bucketlistImg from '../../assets/project_bucketlist.png';
-import littleLemonImg from '../../assets/project_little_lemon.png';
-import bucketlistMockup1 from '../../assets/Frame 1984080401.png';
-import bucketlistMockup2 from '../../assets/Frame 1984080402.png';
-import bucketlistMockup3 from '../../assets/Slide 4_3 - 1.png';
+import spacetechHeroMockup from '../../assets/spacetech_hero_mockup.png';
+import spacetechTabletMockup from '../../assets/spacetech_tablet_mockup.png';
+import spacetechLogoGrid from '../../assets/spacetech_logo_grid_2x.png';
+import spacetechSymbolBreakdown from '../../assets/spacetech_symbol_breakdown.png';
+import spacetechLogoVariations from '../../assets/spacetech_logo_variations.png';
+import spacetechBrandMockups from '../../assets/spacetech_brand_mockups.png';
+import spacetechHomepageScreen from '../../assets/spacetech_homepage_screen.png';
+import spacetechServicesScreen from '../../assets/spacetech_services_screen.png';
+import traileaseImg from '../../assets/trailease_hero_desk.png';
+import micronetMailImg from '../../assets/project_micronet_mail.png';
 
 interface BucketlistPageProps {
   onClose: () => void;
@@ -17,154 +21,316 @@ export const BucketlistPage: React.FC<BucketlistPageProps> = ({ onClose }) => {
     window.scrollTo(0, 0);
   }, []);
 
+  const navigateTo = (hash: string) => {
+    onClose();
+    window.location.hash = hash;
+  };
+
   return (
-    <div className="bucketlist-page-container">
-      {/* Back Button */}
-      <button className="back-button" onClick={onClose} aria-label="Go back to portfolio">
-        <span className="back-arrow">←</span>
-        <span className="back-text">BACK TO WORK</span>
-      </button>
+    <div className="spacetech-page-wrapper">
+      {/* Top Portfolio Navigation Header matching design */}
+      <header className="spacetech-nav-header">
+        <div className="spacetech-nav-inner">
+          <div className="nav-group-left">
+            <button onClick={() => navigateTo('#home')} className="spacetech-nav-btn">
+              HOME
+            </button>
+            <button onClick={() => navigateTo('#about')} className="spacetech-nav-btn">
+              ABOUT
+            </button>
+          </div>
 
-      {/* Hero Section */}
-      <section className="bucketlist-hero-section">
-        <div className="bucketlist-hero-header">
-          <h1 className="bucketlist-title">BUCKETLIST</h1>
-          <div className="bucketlist-meta">
-            <span className="meta-label">Year</span>
-            <span className="meta-value">2024</span>
+          <button onClick={() => navigateTo('#home')} className="spacetech-nav-brand">
+            MAHIMA DHOTE
+          </button>
+
+          <div className="nav-group-right">
+            <button onClick={() => navigateTo('#work')} className="spacetech-nav-btn">
+              WORK
+            </button>
+            <button onClick={() => navigateTo('#contact')} className="spacetech-nav-btn">
+              CONTACT
+            </button>
           </div>
         </div>
+      </header>
 
-        {/* Mockup Card */}
-        <div className="bucketlist-mockup-card">
-          <div className="mockup-image-wrapper">
-            <img 
-              src={bucketlistImg} 
-              alt="Bucketlist App Mockups Preview" 
-              className="mockup-image"
-            />
-          </div>
+      {/* Main Page Content */}
+      <main className="spacetech-main-content">
+        {/* Back Button */}
+        <div className="spacetech-back-bar">
+          <button className="back-button" onClick={onClose} aria-label="Go back to portfolio">
+            <span className="back-arrow">←</span>
+            <span className="back-text">BACK TO WORK</span>
+          </button>
         </div>
-      </section>
 
-      {/* Overview Section */}
-      <section className="bucketlist-overview-section">
-        <div className="overview-left">
-          <span className="section-dot-title">• OVERVIEW</span>
-          <p className="overview-text">
-            Bucketlist is an adventure-tracking ecosystem designed specifically for digital nomads. It bridges the gap between structured productivity and spontaneous outdoor exploration. Users can plan expeditions, track their progress in real-time, and share curated routes within a disciplined, high-fidelity digital environment.
-          </p>
-        </div>
-        <div className="overview-right">
-          <div className="meta-info-item">
-            <span className="meta-info-label">INDUSTRY</span>
-            <span className="meta-info-value">Outdoor Tech</span>
+        {/* ================= SECTION 01: ABOUT ================= */}
+        <section className="spacetech-doc-section section-01" id="about-section">
+          {/* Section Index Badge */}
+          <div className="section-index-badge">
+            <span className="index-number">01</span>
+            <span className="index-label">About</span>
           </div>
-          <div className="meta-info-item">
-            <span className="meta-info-label">SERVICE</span>
-            <span className="meta-info-value">UI/UX Design • Product Strategy</span>
-          </div>
-          <div className="meta-info-item">
-            <span className="meta-info-label">DURATION</span>
-            <span className="meta-info-value">4 Months</span>
-          </div>
-        </div>
-      </section>
 
-      {/* Problem & Solution Section */}
-      <section className="bucketlist-problem-solution-section">
-        <div className="prob-sol-row">
-          <div className="prob-sol-col-left">
-            <span className="section-dot-title">• PROBLEM</span>
+          {/* Titles */}
+          <div className="spacetech-hero-headings">
+            <h1 className="spacetech-hero-title">SpaceTech Analytics</h1>
+            <h2 className="spacetech-hero-subtitle">
+              Transforming Geospatial Data into Intelligent Decisions.
+            </h2>
           </div>
-          <div className="prob-sol-col-right">
-            <p className="prob-sol-text">
-              Traditional adventure apps often prioritize social vanity over utility. For professionals working remotely, existing tools lacked the technical precision needed to balance tight work schedules with off-grid survival tracking. There was no "single source of truth" for the hybrid nomad lifestyle.
+
+          {/* Hero Showcase Mockup */}
+          <div className="hero-showcase-container">
+            <div className="hero-showcase-frame">
+              <img 
+                src={spacetechHeroMockup} 
+                alt="SpaceTech Analytics - Transforming Geospatial Data into Intelligent Decisions Laptop Mockup" 
+                className="hero-showcase-image"
+              />
+            </div>
+          </div>
+
+          {/* Description and Metadata below hero */}
+          <div className="hero-bottom-info">
+            <p className="hero-intro-text">
+              A modern digital experience designed for a geospatial technology company, presenting its satellite imagery, mapping, analytics, and specialized GIS solutions through a clear and credible web experience.
+            </p>
+
+            <div className="hero-specs-list">
+              <div className="spec-row">
+                <span className="spec-label">Role:</span>
+                <span className="spec-value">UI/UX Designer · Brand Designer</span>
+              </div>
+              <div className="spec-row">
+                <span className="spec-label">Tools:</span>
+                <span className="spec-value">Figma</span>
+              </div>
+              <div className="spec-row">
+                <span className="spec-label">Type:</span>
+                <span className="spec-value">Corporate Website · Branding · Responsive Design</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SECTION 02: PROBLEM -> SOLUTION ================= */}
+        <section className="spacetech-doc-section section-02" id="problem-solution-section">
+          <div className="section-index-badge">
+            <span className="index-number">02</span>
+            <span className="index-label">Problem → Solution</span>
+          </div>
+
+          <h2 className="section-02-headline">
+            Complex Geospatial Technology, Made Easier to Understand
+          </h2>
+
+          <div className="problem-solution-cards-grid">
+            {/* Left Card: Problem */}
+            <div className="ps-card problem-card">
+              <h3 className="ps-card-title">Problem</h3>
+              <p className="ps-card-text">
+                Geospatial and satellite-data solutions can be technically complex, making it difficult for visitors to quickly understand a company's capabilities, services, and value.
+              </p>
+            </div>
+
+            {/* Right Card: Solution */}
+            <div className="ps-card solution-card">
+              <h3 className="ps-card-title">Solution</h3>
+              <p className="ps-card-text">
+                I designed a clean, structured website that translates complex geospatial offerings into clear content, visual storytelling, and easy-to-navigate service sections—helping visitors understand the technology without being overwhelmed by it.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SECTION 03: BRAND IDENTITY ================= */}
+        <section className="spacetech-doc-section section-03" id="brand-identity-section">
+          <div className="section-index-badge">
+            <span className="index-number">03</span>
+            <span className="index-label">Brand Identity</span>
+          </div>
+
+          <div className="brand-identity-header">
+            <h2 className="brand-identity-title">
+              Building the SpaceTech Identity
+            </h2>
+            <p className="brand-identity-desc">
+              The visual identity was created to communicate precision, technology, intelligence, and the connection between geospatial data and real-world decision-making.
             </p>
           </div>
-        </div>
-        <div className="prob-sol-row">
-          <div className="prob-sol-col-left">
-            <span className="section-dot-title">• SOLUTION</span>
-          </div>
-          <div className="prob-sol-col-right">
-            <p className="prob-sol-text">
-              We built a high-performance ecosystem with offline-first capabilities. The UI focuses on "Information at a Glance"—minimizing cognitive load during physical activity while providing deep data analysis for post-trip reflection. Every pixel was placed with the intention of reducing friction between the user and their environment.
-            </p>
-          </div>
-        </div>
-      </section>
 
-      {/* UI Design Section */}
-      <section className="bucketlist-ui-design-section">
-        <div className="ui-design-header">
-          <span className="section-dot-title">• UI DESIGN</span>
-        </div>
-
-        <div className="ui-design-grid-top">
-          {/* Mockup Card 1 */}
-          <div className="ui-mockup-card image-mockup">
-            <img src={bucketlistMockup1} alt="Bucketlist Dashboard UI Design" className="mockup-img-full" />
-          </div>
-
-          {/* Mockup Card 2 */}
-          <div className="ui-mockup-card image-mockup">
-            <img src={bucketlistMockup2} alt="Bucketlist Elevation and Map Tracking UI Design" className="mockup-img-full" />
-          </div>
-        </div>
-
-        <div className="ui-design-grid-bottom">
-          {/* Mockup Card 3 */}
-          <div className="ui-mockup-card image-mockup-full">
-            <img src={bucketlistMockup3} alt="Bucketlist User Registration, Community Feed, and Complete UI Design Mockups" className="mockup-img-full" />
-          </div>
-        </div>
-      </section>
-
-      {/* More Projects Section */}
-      <section className="bucketlist-more-projects-section">
-        <span className="more-projects-subtitle">PROJECTS</span>
-        <h2 className="more-projects-title">CHECK OUT SOME MORE</h2>
-        
-        <div className="more-projects-grid">
-          {/* Card 1: Trailease */}
-          <a href="#/project/trailease" className="more-project-card" onClick={(e) => {
-            e.preventDefault();
-            window.location.hash = '#/project/trailease';
-          }}>
-            <div className="more-project-image-wrapper">
-              <img src={traileaseImg} alt="Trailease Project" />
+          <div className="brand-identity-grid-layout">
+            {/* 01. Logo Grid Construction */}
+            <div className="brand-card brand-card-grid">
+              <img 
+                src={spacetechLogoGrid} 
+                alt="SpaceTech Analytics - Logo Grid Construction System" 
+                className="brand-card-img"
+              />
             </div>
-            <h3 className="more-project-card-title">Trailease</h3>
-            <p className="more-project-card-tags">UX RESEARCH / MOBILE DESIGN</p>
-          </a>
 
-          {/* Card 2: Little Lemon */}
-          <a href="#/project/little-lemon" className="more-project-card" onClick={(e) => {
-            e.preventDefault();
-            window.location.hash = '#/project/little-lemon';
-          }}>
-            <div className="more-project-image-wrapper">
-              <img src={littleLemonImg} alt="Little Lemon Project" />
+            {/* 02. Two Column Breakdown & Lockups */}
+            <div className="brand-cards-row">
+              <div className="brand-card brand-card-half">
+                <img 
+                  src={spacetechSymbolBreakdown} 
+                  alt="SpaceTech Analytics - Geometric Symbol Formula & Construction" 
+                  className="brand-card-img"
+                />
+              </div>
+
+              <div className="brand-card brand-card-half">
+                <img 
+                  src={spacetechLogoVariations} 
+                  alt="SpaceTech Analytics - Logo System Lockups & Variations" 
+                  className="brand-card-img"
+                />
+              </div>
             </div>
-            <h3 className="more-project-card-title">Little Lemon</h3>
-            <p className="more-project-card-tags">REBRANDING / UI DESIGN</p>
-          </a>
-        </div>
-      </section>
+
+            {/* 03. Brand Applications & Merch Mockups */}
+            <div className="brand-card brand-card-mockups">
+              <img 
+                src={spacetechBrandMockups} 
+                alt="SpaceTech Analytics - Brand Applications & Real-World Mockups" 
+                className="brand-card-img"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ================= SECTION 04: DESIGN SYSTEM ================= */}
+        <section className="spacetech-doc-section section-04" id="design-system-section">
+          <div className="section-index-badge">
+            <span className="index-number">04</span>
+            <span className="index-label">Design System</span>
+          </div>
+
+          <div className="design-system-typography-box">
+            <div className="ds-type-header-row">
+              <span className="ds-giant-font-name">INTER</span>
+              <div className="ds-font-scale-list">
+                <div className="scale-item">72px — Display</div>
+                <div className="scale-item">48px — Heading</div>
+                <div className="scale-item">24px — Subheading</div>
+                <div className="scale-item">16px — Body</div>
+              </div>
+            </div>
+
+            <div className="ds-charset-display">
+              <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+              <p>abcdefghijklmnopqrstuvwxyz</p>
+              <p>0123456789</p>
+              <p>!@#$%^&*()&#123;&#125;[]&lt;&gt;?</p>
+            </div>
+          </div>
+
+          {/* 4 Swatches Color Palette */}
+          <div className="color-swatches-grid">
+            <div className="color-swatch-card swatch-fdfefe">
+              <span className="swatch-code">FDFEFE</span>
+            </div>
+            <div className="color-swatch-card swatch-0050cb">
+              <span className="swatch-code">0050CB</span>
+            </div>
+            <div className="color-swatch-card swatch-000000">
+              <span className="swatch-code">000000</span>
+            </div>
+            <div className="color-swatch-card swatch-f4f7fb">
+              <span className="swatch-code">F4F7FB</span>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= PLATFORM SHOWCASE ================= */}
+        <section className="spacetech-doc-section section-tablet-showcase" id="showcase-section">
+          <div className="tablet-showcase-container">
+            <div className="tablet-showcase-frame">
+              <img 
+                src={spacetechTabletMockup} 
+                alt="SpaceTech Analytics - The Geospatial Suite Tablet Interface Mockup" 
+                className="tablet-showcase-image"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ================= FULL WEB PLATFORM SHOWCASE ================= */}
+        <section className="spacetech-doc-section section-web-showcase" id="web-showcase-section">
+          <div className="spacetech-web-showcase-grid">
+            <div className="spacetech-web-card">
+              <img 
+                src={spacetechHomepageScreen} 
+                alt="SpaceTech Analytics - Complete Homepage Web Interface" 
+                className="spacetech-web-img"
+              />
+            </div>
+            <div className="spacetech-web-card">
+              <img 
+                src={spacetechServicesScreen} 
+                alt="SpaceTech Analytics - Geospatial Services & Core Capabilities Web Interface" 
+                className="spacetech-web-img"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ================= MORE PROJECTS SECTION ================= */}
+        <section className="spacetech-more-projects-section">
+          <span className="more-projects-subtitle">PROJECTS</span>
+          <h2 className="more-projects-title">CHECK OUT SOME MORE</h2>
+          
+          <div className="more-projects-grid">
+            {/* Card 1: Trailease */}
+            <a 
+              href="#/project/trailease" 
+              className="more-project-card" 
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.hash = '#/project/trailease';
+              }}
+            >
+              <div className="more-project-image-wrapper">
+                <img src={traileaseImg} alt="Trailease Project" />
+              </div>
+              <h3 className="more-project-card-title">Trailease</h3>
+              <p className="more-project-card-tags">Responsive UI • E-commerce</p>
+            </a>
+
+            {/* Card 2: Micronet Mail */}
+            <a 
+              href="#/project/micronet-mail" 
+              className="more-project-card" 
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.hash = '#/project/micronet-mail';
+              }}
+            >
+              <div className="more-project-image-wrapper">
+                <img src={micronetMailImg} alt="Micronet Mail Project" />
+              </div>
+              <h3 className="more-project-card-title">Micronet Mail</h3>
+              <p className="more-project-card-tags">Mobile App • UI/UX Design</p>
+            </a>
+          </div>
+        </section>
+
+      </main>
 
       {/* Footer Block */}
-      <footer className="bucketlist-footer">
-        <span className="footer-logo">Mahima Dhote</span>
-        <span className="footer-copyright">
-          © 2024 Sichika Lokhande. Every pixel has a purpose.
-        </span>
+      <footer className="spacetech-page-footer">
+        <span className="footer-logo">MAHIMA DHOTE</span>
         <div className="footer-socials">
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-          <a href="https://behance.net" target="_blank" rel="noopener noreferrer">BEHANCE</a>
-          <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">DRIBBBLE</a>
+          <a href="https://www.linkedin.com/in/mahima-dhote-217532245" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a href="https://www.behance.net/mahidhote" target="_blank" rel="noopener noreferrer">BEHANCE</a>
+          <a href="/Mahima_Dhote_Resume.pdf" target="_blank" rel="noopener noreferrer">RESUME</a>
         </div>
       </footer>
     </div>
   );
 };
+
+// Also export as SpaceTechPage for semantic clarity
+export const SpaceTechPage = BucketlistPage;

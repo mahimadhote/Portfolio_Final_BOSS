@@ -4,19 +4,20 @@ import './SocialLinks.css';
 
 export const SocialLinks: React.FC = () => {
   return (
-    <div className="social-links-container">
+    <div className="hero-social-links">
       {socials.map((social) => (
         <a
           key={social.name}
           href={social.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="social-link-item"
+          className="hero-social-btn"
           aria-label={social.name}
         >
-          <span className="social-label">{social.label}</span>
+          <span className="hero-social-label">{social.label}</span>
         </a>
       ))}
     </div>
   );
 };
+
